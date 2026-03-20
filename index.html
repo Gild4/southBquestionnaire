@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>South B Ward - Community Questionnaire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #f59e0b;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .card-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .card-header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .card-body {
+            padding: 40px;
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            border-radius: 4px;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: var(--surface);
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+            background: var(--background);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-item:hover,
+        .radio-item:hover {
+            border-color: var(--primary-light);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .checkbox-item.selected,
+        .radio-item.selected {
+            border-color: var(--primary);
+            background: rgba(30, 64, 175, 0.08);
+        }
+
+        .checkbox-item input,
+        .radio-item input {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .checkbox-item label,
+        .radio-item label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+            font-weight: 400;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 64, 175, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--background);
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 40px 20px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            animation: scaleIn 0.5s ease;
+        }
+
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            color: white;
+        }
+
+        .success-message h3 {
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .success-message p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .required {
+            color: var(--error);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.85rem;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .input-error {
+            border-color: var(--error) !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .card-body {
+                padding: 25px;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .card-header h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid var(--secondary);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            color: #92400e;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🗳️ South B Ward</h1>
+            <p>Community Voice Questionnaire</p>
+        </header>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Your Voice Matters</h2>
+                <p>Help shape the future of South B Ward</p>
+            </div>
+
+            <div class="card-body">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">Section 1 of 4</div>
+                </div>
+
+                <form id="questionnaireForm">
+                    <!-- Section 1: Resident Information -->
+                    <div class="form-section active" data-section="1">
+                        <h3 class="section-title">Resident Information</h3>
+                        <p class="section-subtitle">Let's start with some basic information about you</p>
+
+                        <div class="form-group">
+                            <label for="fullName">Full Name <span class="required">*</span></label>
+                            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                            <div class="error-message" id="fullNameError">Please enter your name</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Street Address in South B Ward <span class="required">*</span></label>
+                            <input type="text" id="address" name="address" placeholder="e.g., 123 Main Street" required>
+                            <div class="error-message" id="addressError">Please enter your address</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                            <div class="error-message" id="emailError">Please enter a valid email</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="residency">How long have you lived in South B Ward? <span class="required">*</span></label>
+                            <select id="residency" name="residency" required>
+                                <option value="">Select an option</option>
+                                <option value="less-than-1">Less than 1 year</option>
+                                <option value="1-3">1-3 years</option>
+                                <option value="3-5">3-5 years</option>
+                                <option value="5-10">5-10 years</option>
+                                <option value="10-plus">10+ years</option>
+                            </select>
+                            <div class="error-message" id="residencyError">Please select an option</div>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-primary" onclick="nextSection(1)">
+                                Next Section →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Key Issues -->
+                    <div class="form-section" data-section="2">
+                        <h3 class="section-title">Key Issues in South B Ward</h3>
+                        <p class="section-subtitle">What matters most to you in our community?</p>
+
+                        <div class="info-box">
+                            <strong>📋 Your input helps prioritize campaign focus</strong>
+                            Select all issues that affect your daily life
+                        </div>
+
+                        <div class="form-group">
+                            <label>Which issues affect you most? (Select up to 3) <span class="required">*</span></label>
+                            <div class="checkbox-group" id="issuesGroup">
+                                <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                                    <input type="checkbox" name="issues" value="public-safety">
+                                    <label>Public Safety & Crime</label>
+                                </div>
+                                <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                                    <input type="checkbox" name="issues" value="infrastructure">
+                                    <label>Road Infrastructure & Potholes</label>
+                                </div>
+                                <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                                    <input type="checkbox" name="issues" value="traffic">
+                                    <label>Traffic & Transportation</label>
+                                </div>
+                                <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                                    <input type="checkbox" name="issues" value="sanitation">
+                                    <label>Waste Management & Sanitation</label>
+                                </div>
+                                <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                                    <input type="checkbox" name="issues" value="lighting">
+                                    <label>Street Lighting</label>
+                                </div>
+                                <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                                    <input type="checkbox" name="issues" value="zoning">
+                                    <label>Zoning & Development</label>
+                                </div>
+                                <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                                    <input type="checkbox" name="issues" value="youth">
+                                    <label>Youth Programs & Employment</label>
+                                </div>
+                                <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                                    <input type="checkbox" name="issues" value="cost-living">
+                                    <label>Cost of Living & Local Taxes</label>
+                                </div>
+                            </div>
+                            <div class="error-message" id="issuesError">Please select at least 1 issue (max 3)</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mainIssue">What is the ONE thing that frustrates you most about South B Ward? <span class="required">*</span></label>
+                            <textarea id="mainIssue" name="mainIssue" placeholder="Please describe in your own words..." required></textarea>
+                            <div class="error-message" id="mainIssueError">Please share your main concern</div>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-secondary" onclick="prevSection(2)">
+                                ← Previous
+                            </button>
+                            <button type="button" class="btn btn-primary" onclick="nextSection(2)">
+                                Next Section →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Action Priorities -->
+                    <div class="form-section" data-section="3">
+                        <h3 class="section-title">What Should I Do?</h3>
+                        <p class="section-subtitle">Tell me what actions you want to see from your representative</p>
+
+                        <div class="form-group">
+                            <label>If elected, what should be my FIRST priority? <span class="required">*</span></label>
+                            <div class="radio-group" id="priorityGroup">
+                                <div class="radio-item" onclick="selectRadio(this)">
+                                    <input type="radio" name="priority" value="safety">
+                                    <label>Increase security patrols & community policing</label>
+                                </div>
+                                <div class="radio-item" onclick="selectRadio(this)">
+                                    <input type="radio" name="priority" value="roads">
+                                    <label>Fix roads, drainage & infrastructure</label>
+                                </div>
+                                <div class="radio-item" onclick="selectRadio(this)">
+                                    <input type="radio" name="priority" value="transparency">
+                                    <label>Hold regular town halls for transparency</label>
+                                </div>
+                                <div class="radio-item" onclick="selectRadio(this)">
+                                    <input type="radio" name="priority" value="development">
+                                    <label>Review new development permits carefully</label>
+                                </div>
+                                <div class="radio-item" onclick="selectRadio(this)">
+                                    <input type="radio" name="priority" value="youth-task">
+                                    <label>Create a youth task force</label>
+                                </div>
+                                <div class="radio-item" onclick="selectRadio(this)">
+                                    <input type="radio" name="priority" value="business">
+                                    <label>Support local businesses & jobs</label>
+                                </div>
+                            </div>
+                            <div class="error-message" id="priorityError">Please select a priority</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="specificAction">Are there specific streets or areas in South B that need immediate attention?</label>
+                            <textarea id="specificAction" name="specificAction" placeholder="e.g., The intersection at Main & 5th needs better lighting..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="suggestion">What's a solution you've suggested before that was ignored?</label>
+                            <textarea id="suggestion" name="suggestion" placeholder="Share any ideas you've proposed in the past..."></textarea>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-secondary" onclick="prevSection(3)">
+                                ← Previous
+                            </button>
+                            <button type="button" class="btn btn-primary" onclick="nextSection(3)">
+                                Next Section →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Engagement -->
+                    <div class="form-section" data-section="4">
+                        <h3 class="section-title">Get Involved</h3>
+                        <p class="section-subtitle">Help us build a stronger South B Ward together</p>
+
+                        <div class="form-group">
+                            <label for="voting">How likely are you to vote in the upcoming election? <span class="required">*</span></label>
+                            <select id="voting" name="voting" required>
+                                <option value="">Select an option</option>
+                                <option value="definitely">Definitely voting</option>
+                                <option value="probably">Probably voting</option>
+                                <option value="unsure">Unsure</option>
+                                <option value="unlikely">Unlikely to vote</option>
+                            </select>
+                            <div class="error-message" id="votingError">Please select an option</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Would you like to get involved with the campaign? <span class="required">*</span></label>
+                            <div class="radio-group" id="involveGroup">
+                                <div class="radio-item" onclick="selectRadio(this)">
+                                    <input type="radio" name="involve" value="volunteer">
+                                    <label>Yes! Contact me about volunteering (yard signs, phone banking, events)</label>
+                                </div>
+                                <div class="radio-item" onclick="selectRadio(this)">
+                                    <input type="radio" name="involve" value="vote-only">
+                                    <label>I'll vote, but don't need campaign updates</label>
+                                </div>
+                                <div class="radio-item" onclick="selectRadio(this)">
+                                    <input type="radio" name="involve" value="updates">
+                                    <label>Send me campaign updates and news</label>
+                                </div>
+                                <div class="radio-item" onclick="selectRadio(this)">
+                                    <input type="radio" name="involve" value="no-contact">
+                                    <label>I prefer not to be contacted</label>
+                                </div>
+                            </div>
+                            <div class="error-message" id="involveError">Please select an option</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="additional">Any additional comments or suggestions?</label>
+                            <textarea id="additional" name="additional" placeholder="Share anything else you'd like me to know..."></textarea>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-secondary" onclick="prevSection(4)">
+                                ← Previous
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                Submit Questionnaire ✓
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    <div class="success-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <h3>Thank You!</h3>
+                    <p>Your voice has been heard. We'll be in touch soon with updates on how we're addressing the issues you care about in South B Ward.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 1;
+        const totalSections = 4;
+
+        function updateProgress() {
+            const progress = (currentSection / totalSections) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Section ${currentSection} of ${totalSections}`;
+        }
+
+        function showSection(sectionNum) {
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelector(`.form-section[data-section="${sectionNum}"]`).classList.add('active');
+            currentSection = sectionNum;
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function validateSection(sectionNum) {
+            let isValid = true;
+
+            if (sectionNum === 1) {
+                const fullName = document.getElementById('fullName');
+                const address = document.getElementById('address');
+                const email = document.getElementById('email');
+                const residency = document.getElementById('residency');
+
+                if (!fullName.value.trim()) {
+                    document.getElementById('fullNameError').classList.add('show');
+                    fullName.classList.add('input-error');
+                    isValid = false;
+                } else {
+                    document.getElementById('fullNameError').classList.remove('show');
+                    fullName.classList.remove('input-error');
+                }
+
+                if (!address.value.trim()) {
+                    document.getElementById('addressError').classList.add('show');
+                    address.classList.add('input-error');
+                    isValid = false;
+                } else {
+                    document.getElementById('addressError').classList.remove('show');
+                    address.classList.remove('input-error');
+                }
+
+                if (!email.value.trim() || !email.value.includes('@')) {
+                    document.getElementById('emailError').classList.add('show');
+                    email.classList.add('input-error');
+                    isValid = false;
+                } else {
+                    document.getElementById('emailError').classList.remove('show');
+                    email.classList.remove('input-error');
+                }
+
+                if (!residency.value) {
+                    document.getElementById('residencyError').classList.add('show');
+                    residency.classList.add('input-error');
+                    isValid = false;
+                } else {
+                    document.getElementById('residencyError').classList.remove('show');
+                    residency.classList.remove('input-error');
+                }
+            }
+
+            if (sectionNum === 2) {
+                const issues = document.querySelectorAll('input[name="issues"]:checked');
+                const mainIssue = document.getElementById('mainIssue');
+
+                if (issues.length === 0 || issues.length > 3) {
+                    document.getElementById('issuesError').classList.add('show');
+                    isValid = false;
+                } else {
+                    document.getElementById('issuesError').classList.remove('show');
+                }
+
+                if (!mainIssue.value.trim()) {
+                    document.getElementById('mainIssueError').classList.add('show');
+                    mainIssue.classList.add('input-error');
+                    isValid = false;
+                } else {
+                    document.getElementById('mainIssueError').classList.remove('show');
+                    mainIssue.classList.remove('input-error');
+                }
+            }
+
+            if (sectionNum === 3) {
+                const priority = document.querySelectorAll('input[name="priority"]:checked');
+
+                if (priority.length === 0) {
+                    document.getElementById('priorityError').classList.add('show');
+                    isValid = false;
+                } else {
+                    document.getElementById('priorityError').classList.remove('show');
+                }
+            }
+
+            if (sectionNum === 4) {
+                const voting = document.getElementById('voting');
+                const involve = document.querySelectorAll('input[name="involve"]:checked');
+
+                if (!voting.value) {
+                    document.getElementById('votingError').classList.add('show');
+                    voting.classList.add('input-error');
+                    isValid = false;
+                } else {
+                    document.getElementById('votingError').classList.remove('show');
+                    voting.classList.remove('input-error');
+                }
+
+                if (involve.length === 0) {
+                    document.getElementById('involveError').classList.add('show');
+                    isValid = false;
+                } else {
+                    document.getElementById('involveError').classList.remove('show');
+                }
+            }
+
+            return isValid;
+        }
+
+        function nextSection(currentSectionNum) {
+            if (validateSection(currentSectionNum)) {
+                if (currentSectionNum < totalSections) {
+                    showSection(currentSectionNum + 1);
+                }
+            }
+        }
+
+        function prevSection(currentSectionNum) {
+            if (currentSectionNum > 1) {
+                showSection(currentSectionNum - 1);
+            }
+        }
+
+        function toggleCheckbox(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            const checkboxes = document.querySelectorAll('#issuesGroup input[type="checkbox"]');
+            const checkedCount = document.querySelectorAll('#issuesGroup input[type="checkbox"]:checked').length;
+
+            if (checkbox.checked && checkedCount > 3) {
+                checkbox.checked = false;
+                element.classList.remove('selected');
+                alert('Please select up to 3 issues only');
+                return;
+            }
+
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('selected', checkbox.checked);
+        }
+
+        function selectRadio(element) {
+            const radio = element.querySelector('input[type="radio"]');
+            const name = radio.name;
+            
+            document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+                r.closest('.radio-item').classList.remove('selected');
+            });
+
+            radio.checked = true;
+            element.classList.add('selected');
+        }
+
+        document.getElementById('questionnaireForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (validateSection(4)) {
+                // Collect form data
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData.entries());
+                
+                // Get checkbox values
+                const issues = [];
+                document.querySelectorAll('input[name="issues"]:checked').forEach(cb => {
+                    issues.push(cb.value);
+                });
+                data.issues = issues;
+
+                // Store data (in real app, send to server)
+                console.log('Form Data:', data);
+                localStorage.setItem('southBQuestionnaire', JSON.stringify(data));
+
+                // Show success message
+                document.getElementById('questionnaireForm').style.display = 'none';
+                document.querySelector('.progress-container').style.display = 'none';
+                document.getElementById('successMessage').classList.add('show');
+
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        // Initialize
+        updateProgress();
+
+        // Add input event listeners to remove errors on typing
+        document.querySelectorAll('input, textarea, select').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('input-error');
+                const errorEl = document.getElementById(this.id + 'Error');
+                if (errorEl) {
+                    errorEl.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
